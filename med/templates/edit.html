@@ -1,0 +1,68 @@
+{% extends "admin/admin_base.html" %}
+{% load static %}
+
+{% block title %}Update Medicine | Invento{% endblock %}
+
+{% block content %}
+
+<!-- HEADER -->
+<div class="card-premium mb-5" style="background: var(--grad-dark); color: white; padding: 40px; border: none; display: flex; justify-content: space-between; align-items: center;">
+    <div>
+        <span class="hero-tag" style="background: rgba(79, 70, 229, 0.2); color: #818cf8; border: 1px solid rgba(129, 140, 248, 0.3);">Catalog Update</span>
+        <h1 style="color: white; margin-bottom: 8px; font-size: 2.2rem;">Update <span style="color: var(--primary);">Medicine</span></h1>
+        <p style="color: #94a3b8; margin: 0; font-size: 1.1rem;">Modify existing pharmaceutical records with precision and security.</p>
+    </div>
+    <a href="{% url 'med:show' %}" class="btn-premium btn-premium-secondary" style="padding: 12px 24px;">
+        <i class="fas fa-arrow-left mr-2"></i> Back to Inventory
+    </a>
+</div>
+
+<!-- FORM CARD -->
+<div class="card-premium shadow-premium" style="max-width: 1000px; margin: 0 auto; padding: 40px;">
+    <form method="POST">
+        {% csrf_token %}
+        
+        <!-- SECTION 1: STOCK INFO -->
+<div style="display: grid; grid-template-columns: 1fr; gap: 24px; margin-bottom: 40px;">
+    <div class="form-group">
+        <label style="display: block; margin-bottom: 8px; font-weight: 600; color: var(--text-main);">Medicine Name</label>
+        <input type="text" name="productName" value="{{ medi.instance.productName }}" class="form-control" required style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-main);">
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 24px;">
+        <div class="form-group">
+            <label style="display: block; margin-bottom: 8px; font-weight: 600; color: var(--text-main);">Quantity</label>
+            <input type="number" name="quantity" value="{{ medi.instance.quantity }}" class="form-control" required style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-main);">
+        </div>
+        <div class="form-group">
+            <label style="display: block; margin-bottom: 8px; font-weight: 600; color: var(--text-main);">Unit Price (₹)</label>
+            <input type="number" step="0.01" name="price" value="{{ medi.instance.price }}" class="form-control" required style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-main);">
+        </div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 24px;">
+        <div class="form-group">
+            <label style="display: block; margin-bottom: 8px; font-weight: 600; color: var(--text-main);">Manufacture Date</label>
+            <input type="date" name="manufactured_date" value="{{ medi.instance.manufactured_date|date:'Y-m-d' }}" class="form-control" style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-main);">
+        </div>
+        <div class="form-group">
+            <label style="display: block; margin-bottom: 8px; font-weight: 600; color: var(--text-main);">Expiry Date</label>
+            <input type="date" name="expiry_date" value="{{ medi.instance.expiry_date|date:'Y-m-d' }}" class="form-control" style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-main);">
+        </div>
+    </div>
+
+    <div class="form-group" style="margin-bottom: 40px;">
+        <label style="display: block; margin-bottom: 8px; font-weight: 600; color: var(--text-main);">Medicine Contents / Formula</label>
+        <textarea name="medicine_contents" rows="5" class="form-control" placeholder="Describe chemical compositions, formula, or usage..." style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-main); font-family: inherit;">{{ medi.instance.medicine_contents }}</textarea>
+    </div>
+</div>
+
+<div style="display: flex; gap: 15px; justify-content: flex-end; border-top: 1px solid var(--border); padding-top: 30px;">
+    <a href="{% url 'med:show' %}" class="btn-premium btn-premium-secondary" style="padding: 12px 30px;">Cancel Changes</a>
+    <button type="submit" class="btn-premium btn-premium-primary" style="padding: 12px 40px; font-weight: 700;">
+        Update Stock Record
+    </button>
+</div>
+    </form>
+</div>
+iv>
+
+{% endblock %}

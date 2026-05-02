@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Registration | Invento</title>
+    <link rel="stylesheet" href="{% static 'css/auth_premium.css' %}">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>Verify Registration</h1>
+                <p>A 4-digit code has been sent to your email. Please enter it below.</p>
+            </div>
+            
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-danger">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+            
+            {% if error %}
+                <div class="alert alert-danger">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+                <div class="form-group">
+                    <input type="text" name="otp" class="form-control-otp" placeholder="0000" maxlength="4" required autocomplete="off">
+                </div>
+                <button type="submit" class="btn-primary">Verify & Create Account</button>
+            </form>
+            
+            <div class="auth-footer">
+                <div style="margin-top: 15px; border-top: 1px solid var(--border-color); padding-top: 15px;">
+                    <small class="text-white-50">Back to <a href="/" style="color: var(--text-secondary); font-weight: 400;">Home</a></small>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

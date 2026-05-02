@@ -1,0 +1,46 @@
+{% extends 'admin/admin_base.html' %}
+
+{% block title %}Add Stock | Invento{% endblock %}
+
+{% block content %}
+
+<div class="card-premium mb-5" style="background: var(--grad-dark); color: white; padding: 40px; border: none;">
+    <span class="hero-tag" style="background: rgba(16, 185, 129, 0.2); color: #10b981;">Manual Inventory</span>
+    <h1 style="color: white; margin-bottom: 8px;">Add New <span style="color: var(--primary);">Stock Item</span></h1>
+    <p style="color: #94a3b8; margin: 0;">Register new products or restock existing inventory manually.</p>
+</div>
+
+<div class="card-premium" style="max-width: 700px; margin: 0 auto;">
+    <form class="premium-form" method="POST">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label class="form-label">Product Name</label>
+            <input type="text" class="form-input" id="id_StoreName" name="StoreName" placeholder="Enter product name" required>
+        </div>
+
+        <div class="signup-grid" style="gap: 24px;">
+            <div class="form-group">
+                <label class="form-label">Quantity</label>
+                <input type="number" class="form-input" id="id_quantity" name="quantity" placeholder="Units count" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Market Price</label>
+                <input type="number" class="form-input" id="id_price" name="Price" placeholder="₹ Value per unit" required>
+            </div>
+        </div>
+        
+        <div style="display: flex; gap: 16px; justify-content: flex-end; border-top: 1px solid var(--border); padding-top: 32px; margin-top: 16px;">
+            <a href="{% url 'AdminDashboard' %}" class="btn-premium btn-premium-secondary" style="padding: 12px 32px;">
+                Cancel
+            </a>
+            <button type="submit" class="btn-premium btn-premium-primary" style="padding: 12px 40px; border: none;">
+                <i class="fa fa-plus mr-2"></i> Register Product
+            </button>
+        </div>
+    </form>
+</div>
+
+{% endblock %}
+
+{% endblock %}

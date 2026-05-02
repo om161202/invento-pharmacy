@@ -1,0 +1,450 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invento | Modern Pharmacy Management</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Premium Core CSS -->
+    <link rel="stylesheet" href="{% static 'css/premium_core.css' %}">
+    
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            background-color: #020617;
+            color: white;
+        }
+
+        /* Nav Glass Effect */
+        .header-glass {
+            position: fixed;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1200px;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--grad-success);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--success);
+        }
+
+        /* Hero Redesign */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at top right, rgba(79, 70, 229, 0.15), transparent),
+                        radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.1), transparent),
+                        #020617;
+            padding: 120px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url("https://www.transparenttextures.com/patterns/cubes.png");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            z-index: 1;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 8px 16px;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border-radius: 99px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: white;
+        }
+
+        .hero h1 span {
+            background: var(--grad-success);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #94a3b8;
+            margin-bottom: 40px;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Section Styling */
+        .section-padding {
+            padding: 120px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            color: white;
+        }
+
+        /* Glass Cards */
+        .glass-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 32px;
+            padding: 48px;
+            transition: var(--transition);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-12px);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(16, 185, 129, 0.3);
+            box-shadow: 0 20px 40px -20px rgba(0,0,0,0.5);
+        }
+
+        .card-icon {
+            width: 64px;
+            height: 64px;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 32px;
+        }
+
+        /* Contact Section Premium */
+        .contact-container {
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 40px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+        }
+
+        .contact-info {
+            padding: 64px;
+            background: var(--grad-success);
+        }
+
+        .contact-form {
+            padding: 64px;
+        }
+
+        @media (max-width: 992px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            .nav-links { display: none; }
+        }
+
+        /* Footer */
+        footer {
+            padding: 80px 20px;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+            background: #010411;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .social-links a {
+            color: #64748b;
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--success);
+            transform: translateY(-3px);
+        }
+
+        /* Dropdown Login */
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            margin-top: 16px;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            min-width: 200px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 14px 20px;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .dropdown-menu a:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--success);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header-glass">
+        <a href="/" class="logo">INVENTO</a>
+        
+        <ul class="nav-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#service">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="{% url 'user:signin' %}">Medicine Guide</a></li>
+        </ul>
+
+        <div style="position: relative;">
+            <button class="btn-premium btn-premium-success" id="loginBtn">
+                Login <i class="fas fa-chevron-down" style="font-size: 0.8rem;"></i>
+            </button>
+            <div id="loginDropdown" class="dropdown-menu">
+                <a href="{% url 'user:signin' %}"><i class="fas fa-truck-ramp-box mr-2"></i> Supplier Portal</a>
+                <a href="{% url 'chemist:ch_signin' %}" style="border-top: 1px solid var(--glass-border);"><i class="fas fa-pills mr-2"></i> Chemist Portal</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <span class="hero-tag">Smart Healthcare Solutions</span>
+            <h1>The Future of <span>Pharmacy Management</span></h1>
+            <p>Empowering pharmacists and suppliers with intelligent inventory tracking, real-time availability, and seamless medical collaboration.</p>
+            <div class="hero-btns">
+                <a href="{% url 'user:signin' %}" class="btn-premium btn-premium-primary" style="padding: 16px 40px; font-size: 1.1rem;">
+                    Get Started Free <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="#service" class="btn-premium btn-premium-glass" style="padding: 16px 40px; font-size: 1.1rem;">
+                    Explore Services
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section-padding" id="service">
+        <div class="section-header">
+            <span style="color: var(--success); font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.85rem;">Our Excellence</span>
+            <h2>Comprehensive Solutions</h2>
+            <p style="color: #94a3b8; max-width: 600px; margin: 0 auto; font-size: 1.1rem;">Streamlining the link between suppliers, chemists, and patients through advanced technology.</p>
+        </div>
+
+        <div class="glass-grid">
+            <div class="glass-card">
+                <div class="card-icon"><i class="fas fa-bolt"></i></div>
+                <h3>Real-time Tracking</h3>
+                <p style="color: #94a3b8;">Instant visibility into medicine stock levels across your entire network of stores and warehouses.</p>
+            </div>
+            <div class="glass-card">
+                <div class="card-icon"><i class="fas fa-clipboard-check"></i></div>
+                <h3>Smart Inventory</h3>
+                <p style="color: #94a3b8;">Automated expiry alerts and intelligent reordering suggestions based on demand forecasting.</p>
+            </div>
+            <div class="glass-card">
+                <div class="card-icon"><i class="fas fa-network-wired"></i></div>
+                <h3>Integrated Network</h3>
+                <p style="color: #94a3b8;">Connect directly with healthcare providers for faster prescription fulfillment and coordination.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section-padding" id="contact">
+        <div class="contact-container shadow-premium">
+            <div class="contact-info">
+                <h2 style="margin-bottom: 24px; color: white;">Get in Touch</h2>
+                <p style="margin-bottom: 48px; opacity: 0.9; font-size: 1.1rem;">Have questions about our platform? Our team is here to help you revolutionize your pharmacy operations.</p>
+                
+                <div style="display: flex; flex-direction: column; gap: 32px;">
+                    <div style="display: flex; align-items: center; gap: 24px;">
+                        <div style="width: 48px; height: 48px; background: rgba(255,255,255,0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 700; font-family: 'Outfit';">Location</div>
+                            <div style="opacity: 0.8;">321 CG Road, Gujarat, India</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 24px;">
+                        <div style="width: 48px; height: 48px; background: rgba(255,255,255,0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 700; font-family: 'Outfit';">Email</div>
+                            <div style="opacity: 0.8;">support@invento.com</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h3 style="margin-bottom: 32px; font-size: 1.8rem;">Send a Message</h3>
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" name="name" class="form-input" placeholder="Kevin Donga" required style="background: rgba(15,23,42,0.05);">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" name="email" class="form-input" placeholder="kevin@example.com" required style="background: rgba(15,23,42,0.05);">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Message</label>
+                        <textarea name="message" class="form-input" rows="4" placeholder="How can we help you?" required style="resize: none; background: rgba(15,23,42,0.05);"></textarea>
+                    </div>
+                    <button type="submit" class="btn-premium btn-premium-primary" style="width: 100%; border: none;">
+                        Send Message <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <a href="/" class="logo" style="font-size: 1.8rem; margin-bottom: 32px; display: inline-block;">INVENTO</a>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-x-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+        <p style="color: #64748b; font-size: 0.95rem;">&copy; 2026 Invento Healthcare Solutions. All rights reserved.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        const loginBtn = document.getElementById('loginBtn');
+        const loginDropdown = document.getElementById('loginDropdown');
+
+        loginBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            loginDropdown.style.display = loginDropdown.style.display === 'block' ? 'none' : 'block';
+        });
+
+        document.addEventListener('click', () => {
+            loginDropdown.style.display = 'none';
+        });
+
+        loginDropdown.addEventListener('click', (e) => {
+            e.stopPropagation();
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

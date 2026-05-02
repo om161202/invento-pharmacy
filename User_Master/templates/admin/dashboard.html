@@ -1,0 +1,100 @@
+{% extends "admin/admin_base.html" %}
+
+{% block content %}
+
+<!-- HERO / WELCOME -->
+<div class="card-premium mb-5" style="background: var(--grad-dark); color: white; padding: 40px; border: none; position: relative; overflow: hidden;">
+    <div style="position: relative; z-index: 1;">
+        <span class="hero-tag" style="background: rgba(79, 70, 229, 0.2); color: #818cf8;">Supplier Overview</span>
+        <h1 style="color: white; margin-bottom: 8px;">Dashboard</h1>
+        <p style="color: #94a3b8; margin: 0;">Welcome back! Here's a snapshot of your pharmacy supply network.</p>
+    </div>
+    <i class="bx bx-stats" style="position: absolute; right: -20px; bottom: -20px; font-size: 12rem; color: rgba(255,255,255,0.03); transform: rotate(-10deg);"></i>
+</div>
+
+<!-- STATS -->
+<div class="stats-grid mb-5" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;">
+    <div class="stat-card shadow-premium">
+        <div class="stat-icon" style="background: rgba(79, 70, 229, 0.1); color: var(--primary);">
+            <i class='bx bx-user'></i>
+        </div>
+        <div>
+            <h3>{{ total_pharmacies }}</h3>
+            <p>Total Pharmacies</p>
+        </div>
+    </div>
+
+    <div class="stat-card shadow-premium">
+        <div class="stat-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--success);">
+            <i class='bx bx-package'></i>
+        </div>
+        <div>
+            <h3>{{ active_orders }}</h3>
+            <p>Active Orders</p>
+        </div>
+    </div>
+
+    <div class="stat-card shadow-premium">
+        <div class="stat-icon" style="background: rgba(245, 158, 11, 0.1); color: var(--warning);">
+            <i class='bx bx-receipt'></i>
+        </div>
+        <div>
+            <h3>{{ total_bills }}</h3>
+            <p>Total Bills</p>
+        </div>
+    </div>
+
+    <div class="stat-card shadow-premium" style="border: 1px solid rgba(79, 70, 229, 0.2); background: linear-gradient(to bottom right, #ffffff, #f8fafc);">
+        <div class="stat-icon" style="background: rgba(79, 70, 229, 0.1); color: var(--primary);">
+            <i class='bx bxs-capsule'></i>
+        </div>
+        <div>
+            <h3>{{ present_medicine }}</h3>
+            <p>Present Medicines</p>
+        </div>
+    </div>
+</div>
+
+<!-- TABLE SECTION -->
+<div class="card-premium" style="padding: 0; overflow: hidden; border: none;">
+    <div style="padding: 24px 32px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+        <h2 style="margin: 0; font-size: 1.5rem;">Registered Pharmacies</h2>
+    </div>
+
+    <table class="table-premium" style="margin: 0;">
+        <thead>
+            <tr>
+                <th style="padding-left: 32px;">No</th>
+                <th>Pharmacy Details</th>
+                <th>Contact info</th>
+                <th>Location</th>
+                <th style="text-align: right; padding-right: 32px;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in data %}
+            <tr>
+                <td style="padding-left: 32px; color: var(--text-secondary);">{{ forloop.counter }}</td>
+                <td>
+                    <div style="font-weight: 700; color: var(--text-main);">{{ p.chemistfname }}</div>
+                    <div style="font-size: 0.85rem; color: var(--text-secondary);">ID: {{ p.cid }}</div>
+                </td>
+                <td style="color: var(--text-main);">{{ p.chemistcontactno }}</td>
+                <td style="color: var(--text-secondary); max-width: 250px;">{{ p.chemistaddress }}</td>
+                <td style="text-align: right; padding-right: 32px;">
+                    <div style="display: flex; gap: 8px; justify-content: flex-end;">
+                        <a href="{% url 'user:viewstore' p.id %}" class="btn-premium btn-premium-primary" style="padding: 8px 16px; font-size: 0.85rem;">
+                            <i class="bx bx-show mr-1"></i> View
+                        </a>
+                        <a href="{% url 'user:deletestore' p.id %}" class="btn-premium btn-premium-danger" style="padding: 8px 16px; font-size: 0.85rem;" onclick="return confirm('Are you sure you want to delete this pharmacy record?')">
+                            <i class="bx bx-trash mr-1"></i> Delete
+                        </a>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

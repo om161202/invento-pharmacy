@@ -1,0 +1,91 @@
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Bill Details</title>
+    <style>
+        body { font-family: Helvetica, Arial, sans-serif; color: #333; margin: 0; padding: 20px; }
+        .header { text-align: center; margin-bottom: 30px; border-bottom: 2px solid #000; padding-bottom: 10px; }
+        .header h1 { margin: 0; font-size: 24px; text-transform: uppercase; }
+        .header p { margin: 5px 0; color: #555; }
+
+        .info-table { width: 100%; margin-bottom: 30px; border-collapse: collapse; }
+        .info-table td { vertical-align: top; padding: 6px 8px; font-size: 13px; }
+        .info-label { font-weight: bold; width: 130px; color: #444; }
+
+        .items-table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+        .items-table th { background-color: #333; color: #fff; border: 1px solid #333; padding: 10px; text-align: left; font-size: 13px; }
+        .items-table td { border: 1px solid #ccc; padding: 10px; font-size: 13px; }
+        .items-table tr.alt { background-color: #f9f9f9; }
+
+        .total-section { text-align: right; margin-top: 10px; }
+        .total-box { display: inline-block; padding: 10px 20px; border: 2px solid #333; background-color: #f5f5f5; }
+        .total-label { font-size: 16px; font-weight: bold; }
+        .total-amount { font-size: 20px; font-weight: bold; margin-left: 10px; }
+
+        .footer { margin-top: 50px; text-align: center; font-size: 11px; color: #999; border-top: 1px solid #eee; padding-top: 15px; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Invento - Pharmacy Management</h1>
+        <p>Invoice / Bill Report</p>
+        {% if bill_no %}<p style="font-size:12px; color:#777;">Bill No: {{ bill_no }}</p>{% endif %}
+    </div>
+
+    <table class="info-table">
+        <tr>
+            <td class="info-label">Chemist Name:</td>
+            <td>{{ store.chemistfname }} {{ store.chemistmname }} {{ store.chemistlname }}</td>
+            <td class="info-label">Contact No:</td>
+            <td>{{ store.chemistcontactno }}</td>
+        </tr>
+        <tr>
+            <td class="info-label">Email:</td>
+            <td>{{ store.cid }}</td>
+            <td class="info-label">Address:</td>
+            <td>{{ store.chemistaddress }}, {{ store.chemistcity }}</td>
+        </tr>
+    </table>
+
+    <table class="items-table">
+        <thead>
+            <tr>
+                <th style="width: 5%;">#</th>
+                <th style="width: 45%;">Medicine Name</th>
+                <th style="width: 18%;">Unit Price (Rs.)</th>
+                <th style="width: 12%;">Qty</th>
+                <th style="width: 20%;">Total (Rs.)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in bill_items %}
+            <tr{% if forloop.counter|divisibleby:2 %} class="alt"{% endif %}>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ item.name }}</td>
+                <td>{{ item.price }}</td>
+                <td>{{ item.qty }}</td>
+                <td>{{ item.total }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" style="text-align:center; color:#999;">No items found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="total-section">
+        <div class="total-box">
+            <span class="total-label">Grand Total:</span>
+            <span class="total-amount">Rs. {{ grand_tot }}</span>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Thank you for your business!</p>
+        <p>This is a computer-generated document. No signature required.</p>
+    </div>
+
+</body>
+</html>

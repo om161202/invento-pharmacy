@@ -1,0 +1,69 @@
+{% extends 'admin/admin_base.html' %}
+
+{% block title %}Sales Reports | Invento{% endblock %}
+
+{% block content %}
+
+<!-- HEADER -->
+<div class="card-premium mb-5" style="background: var(--grad-dark); color: white; padding: 40px; border: none;">
+    <span class="hero-tag" style="background: rgba(79, 70, 229, 0.2); color: #818cf8;">Business Intelligence</span>
+    <h1 style="color: white; margin-bottom: 8px;">Sales <span style="color: var(--primary);">Data Filtering</span></h1>
+    <p style="color: #94a3b8; margin: 0;">Analyzing results for <span style="color: white; font-weight: 600;">{{ date }}</span>.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 2fr; gap: 32px; align-items: start;">
+    <!-- FILTER FORM -->
+    <div class="card-premium shadow-premium">
+        <h3 style="margin-bottom: 24px; display: flex; align-items: center; gap: 10px;">
+            <i class="fas fa-filter" style="color: var(--primary);"></i>
+            Filter Criteria
+        </h3>
+        
+        <form class="premium-form" method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label class="form-label">Select Target Product</label>
+                <select class="form-input" id="id_ProductName" name="ProductName">
+                    <option disabled selected>Choose a medicine...</option>
+                    {% for i in data %}
+                    <option value="{{ i.productname }}">{{ i.productname }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <button class="btn-premium btn-premium-primary w-100" type="submit" style="border: none; margin-top: 16px;">
+                <i class="fas fa-search mr-2"></i> Generate Report
+            </button>
+        </form>
+    </div>
+
+    <!-- STATS -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+        <div class="card-premium shadow-premium" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px; text-align: center;">
+            <div style="width: 56px; height: 56px; background: rgba(79, 70, 229, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; color: var(--primary); margin-bottom: 16px;">
+                <i class="fas fa-shopping-basket"></i>
+            </div>
+            <div style="font-size: 2.2rem; font-weight: 800; color: var(--text-main);">{{ filter }}</div>
+            <div style="color: var(--text-secondary); font-weight: 500; margin-top: 4px;">Orders Count</div>
+        </div>
+
+        <div class="card-premium shadow-premium" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px; text-align: center;">
+            <div style="width: 56px; height: 56px; background: rgba(16, 185, 129, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; color: var(--success); margin-bottom: 16px;">
+                <i class="fas fa-wallet"></i>
+            </div>
+            <div style="font-size: 2.2rem; font-weight: 800; color: var(--text-main);">₹{{ total }}</div>
+            <div style="color: var(--text-secondary); font-weight: 500; margin-top: 4px;">Total Revenue</div>
+        </div>
+
+        <div class="card-premium" style="grid-column: span 2; padding: 24px; background: var(--grad-dark); color: white; border: none; text-align: center;">
+            <p style="margin: 0; color: #94a3b8;">
+                <i class="fas fa-lightbulb mr-2" style="color: #fbbf24;"></i>
+                Pro Tip: Filter by high-volume products to optimize your supply chain distribution.
+            </p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% endblock %}

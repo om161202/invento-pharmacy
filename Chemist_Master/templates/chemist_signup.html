@@ -1,0 +1,100 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chemist Registration | Invento</title>
+    <link rel="stylesheet" href="{% static 'css/auth_premium.css' %}">
+</head>
+<body>
+    <div class="auth-container signup">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>Chemist Signup</h1>
+                <p>Register your store and start managing inventory.</p>
+            </div>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" name="cid" class="form-input" value="{{ cid }}" placeholder="chemist@invento.com" required>
+                </div>
+
+                <div class="signup-grid">
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" name="chemistpwd" class="form-input" placeholder="Min 8 chars" minlength="8" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password Hint</label>
+                        <input type="text" name="forgot_pass" class="form-input" value="{{ forgot_pass }}" placeholder="Secret hint">
+                    </div>
+                </div>
+
+                <div class="signup-grid">
+                    <div class="form-group">
+                        <label class="form-label">First Name</label>
+                        <input type="text" name="chemistfname" class="form-input" value="{{ chemistfname }}" required pattern="[A-Za-z\s]{3,}">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Last Name</label>
+                        <input type="text" name="chemistlname" class="form-input" value="{{ chemistlname }}" required pattern="[A-Za-z\s]{3,}">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Store Address</label>
+                    <input type="text" name="chemistaddress" class="form-input" value="{{ chemistaddress }}" placeholder="Full address">
+                </div>
+
+                <div class="signup-grid">
+                    <div class="form-group">
+                        <label class="form-label">City</label>
+                        <input type="text" name="chemistcity" class="form-input" value="{{ chemistcity }}">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Area</label>
+                        <input type="text" name="chemistarea" class="form-input" value="{{ chemistarea }}">
+                    </div>
+                </div>
+
+                <div class="signup-grid">
+                    <div class="form-group">
+                        <label class="form-label">Pincode</label>
+                        <input type="text" name="chemistpincode" class="form-input" value="{{ chemistpincode }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Contact No</label>
+                        <input type="text" name="chemistcontactno" class="form-input" value="{{ chemistcontactno }}" required pattern="^\d{10}$">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Store Certificate</label>
+                    <input type="file" name="chemistphoto" class="form-input">
+                </div>
+
+                <button type="submit" class="btn-primary">Sign Up & Verify Email</button>
+            </form>
+
+            <div class="auth-footer">
+                Already have an account? <a href="{% url 'chemist:ch_signin' %}">Sign In</a>
+                <div style="margin-top: 15px; border-top: 1px solid var(--border-color); padding-top: 15px;">
+                    <a href="{% url 'user:index' %}" style="color: var(--text-secondary); font-weight: 400;">← Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

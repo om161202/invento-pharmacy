@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Invento{% endblock %}
+
+{% block content %}
+
+<!-- HEADER -->
+<div class="card-premium" style="background: var(--grad-dark); color: white; padding: 60px; border: none; margin-bottom: 40px;">
+    <span class="hero-tag" style="background: rgba(16, 185, 129, 0.2); color: #10b981;">OPERATIONAL OVERVIEW</span>
+    <h1 style="color: white; margin-bottom: 12px; font-size: 2.5rem;">Welcome to <span style="color:#22c55e;">Invento</span></h1>
+    <p style="color: #94a3b8; font-size: 1.1rem; margin: 0;">Manage medicines, orders and analytics in one place.</p>
+</div>
+
+
+<!-- STATS -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; margin-bottom: 40px;">
+
+    <div class="card-premium" style="display: flex; align-items: center; gap: 24px; margin-bottom: 0;">
+        <div style="width: 64px; height: 64px; background: rgba(79, 70, 229, 0.1); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--primary);">
+            <i class="fa fa-cubes"></i>
+        </div>
+        <div>
+            <div style="font-size: 2.5rem; font-weight: 800; color: var(--text-main); line-height: 1;">{{ data }}</div>
+            <div style="color: var(--text-secondary); margin-top: 4px; font-weight: 500;">Total Products</div>
+        </div>
+    </div>
+
+    <div class="card-premium" style="display: flex; align-items: center; gap: 24px; margin-bottom: 0;">
+        <div style="width: 64px; height: 64px; background: rgba(16, 185, 129, 0.1); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--success);">
+            <i class="fa fa-file-invoice"></i>
+        </div>
+        <div>
+            <div style="font-size: 2.5rem; font-weight: 800; color: var(--text-main); line-height: 1;">{{ Bcount }}</div>
+            <div style="color: var(--text-secondary); margin-top: 4px; font-weight: 500;">Total Bills</div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- TABLE -->
+<div class="card-premium" style="padding: 0; overflow: hidden; border: none; margin-bottom: 40px; background: transparent; box-shadow: none;">
+    <div style="padding: 0 0 24px 0;">
+        <h2 style="font-size: 1.8rem; margin-bottom: 8px;">Recent Entries</h2>
+        <p style="color: var(--text-secondary);">Track recently accepted medicine orders.</p>
+    </div>
+
+    <table class="table-premium" style="margin: 0;">
+        <thead>
+            <tr>
+                <th style="padding-left: 32px;">No</th>
+                <th>Product Name</th>
+                <th style="text-align: right; padding-right: 32px;">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in acceptedData %}
+            <tr>
+                <td style="padding-left: 32px; color: var(--text-secondary);">{{ forloop.counter }}</td>
+                <td style="font-weight: 600; color: var(--text-main);">{{ i.name }}</td>
+                <td style="text-align: right; padding-right: 32px;">
+                    <span style="background: rgba(16, 185, 129, 0.1); color: var(--success); padding: 4px 12px; border-radius: 20px; font-weight: 600; font-size: 0.85rem;">
+                        <i class="fa-solid fa-check-circle mr-1"></i> {{ i.status }}
+                    </span>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+
+<!-- BILL LINKS -->
+<div class="card-premium">
+    <div style="margin-bottom: 24px;">
+        <h2 style="font-size: 1.8rem;">Digital Invoice Archives</h2>
+        <p style="color: var(--text-secondary);">Access and download your historical medicine purchase bills.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;">
+        {% for i in bset %}
+            <a href="{% url 'chemist:sk_view_bills' i %}" 
+               style="display: flex; align-items: center; gap: 15px; padding: 20px; background: white; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; color: var(--text-main); transition: var(--transition); border-left: 4px solid var(--success);">
+                <i class="fa fa-file-invoice" style="font-size: 1.4rem; color: var(--success);"></i>
+                <div style="font-weight: 600;">Bill Reference #{{ i }}</div>
+            </a>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

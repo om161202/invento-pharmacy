@@ -1,0 +1,244 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist | Invento</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Premium Core CSS -->
+    <link rel="stylesheet" href="{% static 'css/premium_core.css' %}">
+    
+    <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+
+    <style>
+        body {
+            background-color: var(--bg-main);
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .cart-header {
+            margin-bottom: 40px;
+        }
+
+        .cart-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+        }
+
+        .cart-header i {
+            color: var(--primary);
+            font-style: normal;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--bg-main);
+            padding: 4px;
+            border-radius: 12px;
+            width: fit-content;
+        }
+
+        .quantity-btn {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background: white;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text-main);
+        }
+
+        .quantity-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .quantity-input {
+            width: 40px;
+            text-align: center;
+            border: none;
+            background: transparent;
+            font-weight: 700;
+            font-family: inherit;
+        }
+
+        .summary-card {
+            position: sticky;
+            top: 40px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            font-size: 1.1rem;
+        }
+
+        .summary-total {
+            border-top: 1px solid var(--border);
+            padding-top: 16px;
+            margin-top: 16px;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="cart-header">
+            <h1>Welcome, <i>{{ users.userfname }}</i></h1>
+            <p style="color: var(--text-secondary); font-size: 1.1rem;">
+                {% if status %}
+                    {{status}}
+                {% else %}
+                    You have <span id="mycart_count" style="font-weight: 700; color: var(--primary);">0</span> items in your wishlist.
+                {% endif %}
+            </p>
+        </div>
+
+        {% if msz %}
+            <div class="alert {% if cls %}{{cls}}{% else %}alert-info{% endif %}" style="background: var(--primary-light); color: var(--primary); border: 1px solid var(--primary); padding: 16px; border-radius: 12px; margin-bottom: 32px;">
+                <h3 style="margin: 0; font-size: 1.1rem;">{{msz}}</h3>
+            </div>
+        {% endif %}
+
+        <div style="display: grid; grid-template-columns: 1fr 350px; gap: 40px; align-items: start;">
+            <!-- Main Wishlist Table -->
+            <div class="card-premium" style="padding: 0; overflow: hidden; border: none; box-shadow: var(--shadow-md);">
+                <table class="table-premium" style="margin: 0; border-spacing: 0;">
+                    <thead style="background: var(--bg-main);">
+                        <tr>
+                            <th style="padding: 20px;">Medicine</th>
+                            <th>Drug Composition</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                            <th style="text-align: right; padding-right: 20px;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="wishlist_body">
+                        {% for i in items %}
+                        <tr id="row{{i.id}}">
+                            <td style="padding: 20px; font-weight: 600;">{{i.medicine.mname}}</td>
+                            <td style="color: var(--text-secondary);">{{i.medicine.drug}}</td>
+                            <td>
+                                <div class="quantity-control">
+                                    <button class="quantity-btn" onclick="change_quan('{{i.id}}','minus')"><i class="fas fa-minus"></i></button>
+                                    <input value="{{i.quantity}}" class="quantity-input" id="cart{{i.id}}" readonly>
+                                    <button class="quantity-btn" onclick="change_quan('{{i.id}}','plus')"><i class="fas fa-plus"></i></button>
+                                </div>
+                            </td>
+                            <td style="font-weight: 700; color: var(--text-main);">₹{{i.medicine.package_price}}</td>
+                            <td style="text-align: right; padding-right: 20px;">
+                                <button onclick="remove_cart('{{i.id}}')" class="btn-premium btn-premium-danger" style="padding: 8px 16px; font-size: 0.85rem;">
+                                    <i class="fas fa-trash-can"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Summary Sidebar -->
+            <div class="summary-card">
+                <div class="card-premium">
+                    <h3 style="margin-bottom: 24px;">Order Summary</h3>
+                    
+                    <div class="summary-row">
+                        <span>Items</span>
+                        <span id="quantity_summary" style="font-weight: 600;">0 Items</span>
+                    </div>
+                    
+                    <div class="summary-row summary-total">
+                        <span>Total Amount</span>
+                        <span id="item_total">₹0</span>
+                    </div>
+
+                    <a href="{% url 'user:user_index' %}" class="btn-premium btn-premium-primary" style="width: 100%; margin-top: 24px;">
+                        <i class="fas fa-plus"></i> Add More Medicines
+                    </a>
+                    
+                    <div style="margin-top: 16px;">
+                        <a href="{% url 'user:index' %}" style="display: block; text-align: center; color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; font-weight: 500;">
+                            ← Return to Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function grandtotal(){
+            $.ajax({
+                url:"{% url 'user:cart_data' %}",
+                type:'get',
+                success:function(data){
+                    $("#item_total").html("&#8377;"+Math.round(data.Total))
+                    $("#quantity_summary").html(data.quan+" Items")
+                    $("#mycart_count").html(data.quan)
+                }
+            })
+        }
+        
+        grandtotal(); 
+
+        function change_quan(id,action){
+            let old = $("#cart"+id).val();
+            let quan = parseInt(old);
+            
+            if(action=="plus"){
+                quan += 1;
+            } else {
+                quan -= 1;
+            }
+            
+            if (quan < 0) quan = 0;
+
+            $("#cart"+id).val(quan); 
+
+            $.ajax({
+                url:"{% url 'user:change_data' %}",
+                type:"get",
+                data:{cid:id, quantity:quan},
+                success:function(data){
+                    grandtotal();
+                    if(data==0 || quan == 0){
+                        remove_cart(id);               
+                    }
+                }
+            })
+        }
+
+        function remove_cart(id){
+            $.ajax({
+                url:"{% url 'user:change_data' %}",
+                data:{delete_cart:id},
+                success:function(data){
+                    grandtotal();
+                    $("#row"+id).fadeOut(300, function(){ $(this).remove(); });
+                }
+            })
+        }
+    </script>
+</body>
+</html>

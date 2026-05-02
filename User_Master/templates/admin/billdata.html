@@ -1,0 +1,99 @@
+{% extends "admin/admin_base.html" %}
+{% load static %}
+
+{% block title %}View Bill | Invento{% endblock %}
+
+{% block content %}
+<div class="card-premium mb-5" style="background: var(--grad-dark); color: white; padding: 40px; border: none; display: flex; justify-content: space-between; align-items: center;">
+    <div>
+        <span class="hero-tag" style="background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3);">Invoice Processing</span>
+        <h1 style="color: white; margin-bottom: 8px; font-size: 2.2rem;">Billing <span style="color: var(--primary);">Detail</span></h1>
+        <p style="color: #94a3b8; margin: 0; font-size: 1.1rem;">Review and finalize the medicine invoice before generating the official PDF.</p>
+    </div>
+    <a href="{% url 'user:confirm_order' %}" class="btn-premium btn-premium-secondary" style="padding: 12px 24px;">
+        <i class="fas fa-arrow-left mr-2"></i> Back to Orders
+    </a>
+</div>
+
+
+{% for store,prods in data.items %}
+<div style="display: grid; grid-template-columns: 350px 1fr; gap: 32px; align-items: start;">
+    
+    <!-- Pharmacy Info -->
+    <div class="card-premium">
+        <h3 style="margin-bottom: 24px; color: var(--primary); border-bottom: 2px solid var(--primary-light); padding-bottom: 12px;">Pharmacy Details</h3>
+        
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div>
+                <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 4px;">Store Name</div>
+                <div style="font-weight: 700; color: var(--text-main);">{{ store.chemistfname }}</div>
+            </div>
+            
+            <div>
+                <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 4px;">Contact No</div>
+                <div style="font-weight: 600; color: var(--text-main);">{{ store.chemistcontactno }}</div>
+            </div>
+
+            <div>
+                <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 4px;">Email Address</div>
+                <div style="font-weight: 600; color: var(--text-main);">{{ store.cid }}</div>
+            </div>
+
+            <div>
+                <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 4px;">Location</div>
+                <div style="color: var(--text-main); font-size: 0.95rem;">{{ store.chemistaddress }}</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Items Table -->
+    <div class="card-premium" style="padding: 0; overflow: hidden; border: none; box-shadow: var(--shadow-lg);">
+        <div style="padding: 24px 32px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; background: var(--bg-main);">
+            <h3 style="margin: 0; font-size: 1.25rem; color: var(--text-main);">Medicines Ordered</h3>
+            {% if not show %}
+                <a href="{% url 'user:create_pdf' store.chemistfname %}" class="btn-premium btn-premium-primary" style="padding: 10px 20px; font-size: 0.85rem;">
+                    <i class="fas fa-file-pdf mr-1"></i> Finalize & Generate PDF
+                </a>
+            {% else %}
+                <span class="badge" style="background: var(--primary-light); color: var(--primary); padding: 8px 16px; border-radius: 8px; font-weight: 700;">
+                    <i class="fas fa-check-circle mr-1"></i> Already Billed
+                </span>
+            {% endif %}
+        </div>
+        
+        <table class="table-premium" style="margin: 0; border-collapse: separate; border-spacing: 0;">
+            <thead>
+                <tr style="background: white;">
+                    <th style="padding: 20px 32px; border-bottom: 2px solid var(--border);">Medicine Name</th>
+                    <th style="padding: 20px 32px; border-bottom: 2px solid var(--border);">Unit Price</th>
+                    <th style="padding: 20px 32px; border-bottom: 2px solid var(--border);">Quantity</th>
+                    <th style="text-align: right; padding: 20px 32px; border-bottom: 2px solid var(--border);">Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pr,rec in prods.items %}
+                    <tr style="transition: all 0.2s;">
+                        <td style="padding: 24px 32px; font-weight: 700; color: var(--text-main);">{{ pr }}</td>
+                        <td style="padding: 24px 32px; color: var(--text-secondary);">₹{{ rec.real_price }}</td>
+                        <td style="padding: 24px 32px;">
+                            <span style="background: rgba(79, 70, 229, 0.1); color: var(--primary); padding: 6px 14px; border-radius: 20px; font-weight: 700; font-size: 0.85rem; border: 1px solid rgba(79, 70, 229, 0.1);">
+                                {{ rec.prod_qty }} Units
+                            </span>
+                        </td>
+                        <td style="text-align: right; padding: 24px 32px; font-weight: 800; color: var(--text-main); font-size: 1.05rem;">₹{{ rec.prod_price }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot style="background: var(--bg-main);">
+                <tr>
+                    <td colspan="3" style="text-align: right; padding: 24px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px;">Grand Total</td>
+                    <td style="text-align: right; padding-right: 32px; font-weight: 800; font-size: 1.5rem; color: var(--primary);">₹{{ grand_tot }}</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+
+{% endfor %}
+
+{% endblock %}

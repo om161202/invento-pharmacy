@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Chemist Profile | Invento{% endblock %}
+
+{% block content %}
+
+<!-- HEADER -->
+<div class="card-premium" style="background: var(--grad-dark); color: white; padding: 60px; border: none; margin-bottom: 40px;">
+    <span class="hero-tag" style="background: rgba(16, 185, 129, 0.2); color: #10b981;">PROFILE</span>
+    <h1 style="color: white; margin-bottom: 12px; font-size: 2.5rem;">Chemist <span style="color:#22c55e;">Profile</span></h1>
+    <p style="color: #94a3b8; font-size: 1.1rem; margin: 0;">Your account and store information</p>
+</div>
+
+
+<!-- PROFILE CARD -->
+<div class="card-premium" style="padding: 48px; border: 1px solid var(--border); border-radius: 24px;">
+    <div class="profile-card" style="box-shadow: none; border: none; padding: 0;">
+
+        <!-- TOP -->
+        <div class="profile-header">
+            <div class="avatar">
+                <i class="fa fa-user"></i>
+            </div>
+
+            <div>
+                <h2>{{ chemist.chemistfname }} {{ chemist.chemistlname }}</h2>
+                <p class="sub">Registered Chemist</p>
+            </div>
+        </div>
+
+        <!-- DETAILS -->
+        <div class="profile-grid">
+
+            <div class="profile-item">
+                <span>Email</span>
+                <p>{{ chemist.cid }}</p>
+            </div>
+
+            <div class="profile-item">
+                <span>Contact</span>
+                <p>{{ chemist.chemistcontactno }}</p>
+            </div>
+
+            <div class="profile-item">
+                <span>City</span>
+                <p>{{ chemist.chemistcity }}</p>
+            </div>
+
+            <div class="profile-item">
+                <span>Area</span>
+                <p>{{ chemist.chemistarea }}</p>
+            </div>
+
+            <div class="profile-item full">
+                <span>Address</span>
+                <p>{{ chemist.chemistaddress }}</p>
+            </div>
+
+            <div class="profile-item">
+                <span>Pincode</span>
+                <p>{{ chemist.chemistpincode }}</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

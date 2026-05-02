@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Chemist Dashboard | Invento{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<div class="card-premium mb-5" style="background: var(--grad-dark); color: white; padding: 60px; border: none; position: relative; overflow: hidden;">
+    <div style="position: relative; z-index: 1;">
+        <span class="hero-tag" style="background: rgba(16, 185, 129, 0.2); color: #10b981;">Chemist Portal</span>
+        <h1 style="font-size: 3rem; margin-bottom: 20px; color: white;">Welcome back, <span>Pharmacy Lead</span></h1>
+        <p style="color: #94a3b8; font-size: 1.2rem; max-width: 600px;">
+            Empowering your pharmacy with real-time medicine tracking, 
+            intelligent inventory management, and seamless supplier coordination.
+        </p>
+    </div>
+    <i class="fa-solid fa-pills" style="position: absolute; right: -20px; bottom: -20px; font-size: 15rem; color: rgba(255,255,255,0.03); transform: rotate(-15deg);"></i>
+</div>
+
+
+<!-- STATS / SERVICES -->
+<section style="padding: 60px 0;">
+    <div class="section-header" style="text-align: left; margin-bottom: 48px;">
+        <h2 style="font-size: 2.5rem; margin-bottom: 12px;">Quick Services</h2>
+        <p style="color: var(--text-secondary); font-size: 1.1rem;">Access your core pharmacy tools instantly.</p>
+    </div>
+
+    <div class="glass-grid">
+
+        <div class="card-premium">
+            <div class="card-icon" style="background: rgba(79, 70, 229, 0.1); color: var(--primary);">
+                <i class="fa-solid fa-truck-medical"></i>
+            </div>
+            <h3>Order Medicine</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 24px;">Request new stock from certified suppliers with real-time tracking.</p>
+            <a href="{% url 'chemist:order_medicine' %}" class="btn-premium btn-premium-primary" style="width: 100%;">New Order</a>
+        </div>
+
+        <div class="card-premium">
+            <div class="card-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--success);">
+                <i class="fa-solid fa-boxes-stacked"></i>
+            </div>
+            <h3>Stock Management</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 24px;">View and manage your current inventory, batches, and expiries.</p>
+            <a href="{% url 'chemist:uploaded_medi' %}" class="btn-premium btn-premium-success" style="width: 100%;">View Inventory</a>
+        </div>
+
+        <div class="card-premium">
+            <div class="card-icon" style="background: rgba(245, 158, 11, 0.1); color: var(--warning);">
+                <i class="fa-solid fa-chart-pie"></i>
+            </div>
+            <h3>Analytics</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 24px;">Deep dive into your sales and inventory trends for better forecasting.</p>
+            <a href="{% url 'chemist:dashboard' %}" class="btn-premium btn-premium-secondary" style="width: 100%;">Go to Reports</a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CONTACT / SUPPORT -->
+<section style="padding: 60px 0;">
+    <div class="contact-container shadow-premium" style="grid-template-columns: 1fr 1.5fr; border-radius: 32px; overflow: hidden;">
+        <div class="contact-info" style="padding: 40px; background: var(--grad-dark);">
+            <h2 style="margin-bottom: 16px; color: white;">Support Query</h2>
+            <p style="margin-bottom: 32px; opacity: 0.8;">Need help with the platform or have a feature request? Let us know.</p>
+            
+            <div style="display: flex; gap: 20px; align-items: center;">
+                <div style="width: 50px; height: 50px; background: rgba(255,255,255,0.05); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                    <i class="fa-solid fa-headset" style="color: var(--success);"></i>
+                </div>
+                <div style="color: white; font-size: 0.9rem;">24/7 Technical Support</div>
+            </div>
+        </div>
+
+        <div class="contact-form" style="padding: 40px;">
+            <form class="premium-form" method="post" action="{% url 'chemist:query' %}">
+                {% csrf_token %}
+
+                <div class="signup-grid" style="gap: 16px; margin-bottom: 16px;">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <input type="text" name="name" class="form-input" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <input type="email" name="email" class="form-input" placeholder="Your Email" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" name="subject" class="form-input" placeholder="Subject" required>
+                </div>
+                <div class="form-group">
+                    <textarea name="message" class="form-input" rows="3" placeholder="Describe your issue..." style="resize: none;" required></textarea>
+                </div>
+
+                <button type="submit" class="btn-premium btn-premium-primary" style="width: 100%;">Submit Inquiry</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'admin/admin_base.html' %}
+
+{% block title %}Edit Pharmacist | Invento{% endblock %}
+
+{% block content %}
+
+<div class="card-premium mb-5" style="background: var(--grad-dark); color: white; padding: 40px; border: none;">
+    <span class="hero-tag" style="background: rgba(16, 185, 129, 0.2); color: #10b981;">Profile Update</span>
+    <h1 style="color: white; margin-bottom: 8px;">Edit <span style="color: var(--primary);">Pharmacist Record</span></h1>
+    <p style="color: #94a3b8; margin: 0;">Update store credentials and contact information for this pharmacy.</p>
+</div>
+
+<div class="card-premium" style="max-width: 850px; margin: 0 auto;">
+    <form class="premium-form" method="POST" onsubmit="alert('Store information updated successfully!');">
+        {% csrf_token %}
+        
+        <div class="signup-grid" style="gap: 24px; margin-bottom: 24px;">
+            <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">Pharmacist/Store Name</label>
+                <input type="text" class="form-input" name="StoreName" id="id_StoreName" value="{{ shop.StoreName }}" placeholder="Enter store Name" required>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">Contact Person Name</label>
+                <input type="text" class="form-input" name="PersonName" id="id_PersonName" value="{{ shop.PersonName }}" placeholder="Enter contact name" required>
+            </div>
+        </div>
+       
+        <div class="signup-grid" style="gap: 24px; margin-bottom: 24px;">
+            <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">Login Email</label>
+                <input type="email" class="form-input" name="email" id="id_email" value="{{ shop.email }}" placeholder="Enter email" required>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">Contact Number</label>
+                <input type="tel" class="form-input" name="Contact" id="id_Contact" value="{{ shop.Contact }}" placeholder="Enter contact number" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Full Store Address</label>
+            <textarea class="form-input" name="add1" id="id_add1" rows="3" placeholder="Enter full address" required style="resize: vertical; min-height: 100px;">{{ shop.add1 }}</textarea>
+        </div>
+        
+        <div style="display: flex; gap: 16px; justify-content: flex-end; border-top: 1px solid var(--border); padding-top: 32px; margin-top: 8px;">
+            <a href="{% url 'user:adminDashboard' %}" class="btn-premium btn-premium-secondary" style="padding: 12px 32px;">
+                Cancel
+            </a>
+            <button type="submit" class="btn-premium btn-premium-success" style="padding: 12px 40px; border: none;">
+                <i class="fa fa-save mr-2"></i> Save Changes
+            </button>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

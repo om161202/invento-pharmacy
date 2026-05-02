@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Product | Invento{% endblock %}
+
+{% block content %}
+<div class="card-premium" style="background: var(--grad-dark); color: white; padding: 60px; border: none; margin-bottom: 40px;">
+    <span class="hero-tag" style="background: rgba(16, 185, 129, 0.2); color: #10b981;">Product Management</span>
+    <h1 style="color: white; margin-bottom: 12px; font-size: 2.5rem;">Edit <span style="color: var(--success);">Medicine Detail</span></h1>
+    <p style="color: #94a3b8; font-size: 1.1rem; margin: 0;">Update product name or quantity for your pharmacy's local stock.</p>
+</div>
+
+<div class="card-premium" style="max-width: 600px; margin: 0 auto;">
+    <form method="POST" class="premium-form" onsubmit="alert('Product updated successfully!');">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label class="form-label">Medicine Name</label>
+            <input type="text" name="productname" value="{{ data.productname }}" class="form-input" placeholder="Enter medicine name" required>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Quantity</label>
+            <input type="number" name="productquantity" value="{{ data.productquantity }}" class="form-input" placeholder="0" required>
+        </div>
+
+        <div style="display: flex; gap: 16px; justify-content: flex-end; border-top: 1px solid var(--border); padding-top: 32px; margin-top: 8px;">
+            <a href="{% url 'chemist:productlist' %}" class="btn-premium btn-premium-secondary" style="padding: 12px 32px;">
+                Cancel
+            </a>
+            <button type="submit" class="btn-premium btn-premium-primary" style="padding: 12px 32px; border: none;">
+                <i class="fa fa-save mr-2"></i> Update Record
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+
+
+

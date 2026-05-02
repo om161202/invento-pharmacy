@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Invoice | Invento</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f8fafc;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .invoice-container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        /* HEADER */
+        .invoice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .invoice-title {
+            font-size: 26px;
+            font-weight: bold;
+            color: #22c55e;
+        }
+
+        .invoice-info {
+            text-align: right;
+        }
+
+        .invoice-info p {
+            margin: 3px 0;
+            color: #64748b;
+        }
+
+        /* TABLE */
+        .invoice-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .invoice-table th {
+            background: #22c55e;
+            color: white;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .invoice-table td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .invoice-table tr:hover {
+            background: #f1f5f9;
+        }
+
+        /* TOTAL */
+        .total-row td {
+            font-weight: bold;
+            background: #f8fafc;
+        }
+
+        /* BUTTON */
+        .invoice-actions {
+            text-align: right;
+            margin-top: 25px;
+        }
+
+        .btn {
+            background: #22c55e;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #16a34a;
+        }
+
+        /* PRINT */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .invoice-container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+
+            .invoice-actions {
+                display: none;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="invoice-container">
+
+    <!-- HEADER -->
+    <div class="invoice-header">
+        <div class="invoice-title">INVENTO</div>
+
+        <div class="invoice-info">
+            <p><strong>Bill No:</strong> {{ billNo }}</p>
+            <p><strong>Date:</strong> {{ ddate }}</p>
+        </div>
+    </div>
+
+    <!-- TABLE -->
+    <table class="invoice-table">
+
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Medicine</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for i in BillDes %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ i.pd_nm }}</td>
+                <td>₹ {{ i.pd_price }}</td>
+                <td>{{ i.pd_qty }}</td>
+                <td>₹ {{ i.pd_tot }}</td>
+            </tr>
+            {% endfor %}
+
+            <tr class="total-row">
+                <td colspan="4">Total Amount</td>
+                <td>₹ {{ tot }}</td>
+            </tr>
+        </tbody>
+
+    </table>
+
+    <!-- ACTION -->
+    <div class="invoice-actions">
+        <a href="{% url 'chemist:sk_create_pdf' billNo %}" class="btn">
+            Download PDF
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

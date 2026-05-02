@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify OTP | Invento</title>
+    <link rel="stylesheet" href="{% static 'css/auth_premium.css' %}">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>Verify OTP</h1>
+                <p>Please enter the 4-digit code sent to your email.</p>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+                <div class="form-group">
+                    <input type="text" id="id_otp" name="otp" class="form-control-otp" value="{{ otp }}" placeholder="0000" maxlength="4" required autocomplete="off">
+                </div>
+
+                <button type="submit" class="btn-primary">Verify OTP</button>
+            </form>
+
+            <div class="auth-footer">
+                <div style="margin-top: 15px; border-top: 1px solid var(--border-color); padding-top: 15px;">
+                    <a href="{% url 'chemist:forgotpass' %}" style="color: var(--text-secondary); font-weight: 400;">Didn't get code? Try again</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

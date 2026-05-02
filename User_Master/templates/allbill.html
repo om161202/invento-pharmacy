@@ -1,0 +1,135 @@
+{% extends "admin/admin_base.html" %}
+{% block title %}All Bills | Invento{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<div class="card-premium mb-5" style="display: flex; justify-content: space-between; align-items: center; padding: 32px 40px; border: none; background: var(--grad-dark); color: white; flex-wrap: wrap; gap: 20px;">
+    <div>
+        <span class="hero-tag" style="background: rgba(79, 70, 229, 0.2); color: #818cf8;">Billing</span>
+        <h1 style="color: white; margin-bottom: 8px;">All Bills</h1>
+        <p style="color: #94a3b8; margin: 0;">View and manage all generated supplier bills in one place.</p>
+    </div>
+    <div style="display: flex; gap: 16px; align-items: center;">
+        <div style="text-align: center; background: rgba(255,255,255,0.08); padding: 14px 24px; border-radius: 16px;">
+            <div style="font-size: 1.6rem; font-weight: 800; color: #818cf8;">{{ total_bills }}</div>
+            <div style="font-size: 0.8rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px;">Total Bills</div>
+        </div>
+        <div style="text-align: center; background: rgba(255,255,255,0.08); padding: 14px 24px; border-radius: 16px;">
+            <div style="font-size: 1.6rem; font-weight: 800; color: #34d399;">₹{{ grand_total }}</div>
+            <div style="font-size: 0.8rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px;">Total Revenue</div>
+        </div>
+    </div>
+</div>
+
+{% if messages %}
+    <div style="margin-bottom: 32px;">
+    {% for message in messages %}
+        <div class="alert {% if message.tags %}alert-{{ message.tags }}{% endif %}" style="padding: 16px; border-radius: 12px; background: var(--primary-light); color: var(--primary); border: 1px solid var(--primary);">
+            <i class="fas fa-circle-info mr-2"></i> {{ message }}
+        </div>
+    {% endfor %}
+    </div>
+{% endif %}
+
+<!-- Search Bar -->
+<div class="card-premium" style="padding: 20px 24px; margin-bottom: 24px; border: none; display: flex; align-items: center; gap: 12px;">
+    <i class='bx bx-search' style="font-size: 1.3rem; color: var(--text-secondary);"></i>
+    <input type="text" id="billSearchInput" onkeyup="filterBills()" placeholder="Search by chemist name, email, or bill number..." style="border: none; outline: none; width: 100%; font-size: 1rem; background: transparent; color: var(--text-main);">
+</div>
+
+<!-- Bills Table -->
+<div class="card-premium" style="padding: 0; overflow: hidden; border: none;">
+    <table class="table-premium" style="margin: 0;" id="billsTable">
+        <thead>
+            <tr>
+                <th style="padding-left: 24px;">#</th>
+                <th>Chemist Name</th>
+                <th>Email</th>
+                <th>Bill No</th>
+                <th>Bill Date</th>
+                <th>Items</th>
+                <th>Total Amount</th>
+                <th style="text-align: right; padding-right: 24px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in pdBill %}
+            <tr>
+                <td style="padding-left: 24px; color: var(--text-secondary);">{{ forloop.counter }}</td>
+                <td style="font-weight: 600; color: var(--text-main);">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 36px; height: 36px; border-radius: 10px; background: var(--grad-primary); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 0.85rem;">
+                            {{ i.name|truncatechars:2 }}
+                        </div>
+                        {{ i.name }}
+                    </div>
+                </td>
+                <td style="color: var(--text-secondary);">{{ i.email }}</td>
+                <td>
+                    <code style="background: rgba(99, 102, 241, 0.08); color: var(--primary); padding: 4px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 600;">
+                        {{ i.Billno|truncatechars:25 }}
+                    </code>
+                </td>
+                <td>
+                    {% if i.billdate %}
+                    <span style="color: var(--text-secondary);">{{ i.billdate }}</span>
+                    {% else %}
+                    <span style="color: #94a3b8;">—</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <span style="background: rgba(99, 102, 241, 0.1); color: var(--primary); padding: 4px 12px; border-radius: 20px; font-weight: 600; font-size: 0.9rem;">
+                        {{ i.total_items }}
+                    </span>
+                </td>
+                <td style="font-weight: 700; color: var(--text-main);">₹{{ i.total_amount }}</td>
+                <td style="text-align: right; padding-right: 24px;">
+                    <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                        <a href="{% url 'chemist:sk_view_bills' i.Billno %}" class="btn-premium btn-premium-success" style="padding: 8px 16px; font-size: 0.85rem;">
+                            <i class='bx bx-show'></i> Items
+                        </a>
+                        <a href="{% url 'chemist:sk_create_pdf' i.Billno %}" class="btn-premium btn-premium-primary" style="padding: 8px 16px; font-size: 0.85rem;">
+                            <i class='bx bxs-file-pdf'></i> PDF
+                        </a>
+                        <a href="{% url 'user:delete_bill' i.Billno %}" class="btn-premium btn-premium-danger" style="padding: 8px 16px; font-size: 0.85rem;" onclick="return confirm('Are you sure you want to delete this bill?')">
+                            <i class='bx bx-trash'></i>
+                        </a>
+                    </div>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="8" style="text-align: center; padding: 60px; color: var(--text-secondary);">
+                    <div style="margin-bottom: 12px;">
+                        <i class='bx bx-receipt' style="font-size: 3rem; color: #cbd5e1;"></i>
+                    </div>
+                    <div style="font-size: 1.2rem; margin-bottom: 8px; font-weight: 600;">No Bills Found</div>
+                    <p style="color: #94a3b8; margin: 0;">Bills will appear here once orders are processed and invoices are generated.</p>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+function filterBills() {
+    const input = document.getElementById('billSearchInput').value.toLowerCase();
+    const table = document.getElementById('billsTable');
+    const rows = table.getElementsByTagName('tbody')[0].getElementsByTagName('tr');
+    for (let i = 0; i < rows.length; i++) {
+        const cells = rows[i].getElementsByTagName('td');
+        let match = false;
+        for (let j = 0; j < cells.length; j++) {
+            if (cells[j].textContent.toLowerCase().includes(input)) {
+                match = true;
+                break;
+            }
+        }
+        rows[i].style.display = match ? '' : 'none';
+    }
+}
+</script>
+
+{% endblock %}

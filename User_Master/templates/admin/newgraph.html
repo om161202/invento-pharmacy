@@ -1,0 +1,120 @@
+{% extends "admin/admin_base.html" %}
+{% block title %}Sales Prediction | Invento{% endblock %}
+
+{% block content %}
+
+<!-- HEADER -->
+<div class="card-premium mb-5" style="background: var(--grad-dark); color: white; padding: 40px; border: none;">
+    <span class="hero-tag" style="background: rgba(245, 158, 11, 0.2); color: #fbbf24;">AI Insights</span>
+    <h1 style="color: white; margin-bottom: 8px;">Sales Forecasting</h1>
+    <p style="color: #94a3b8; margin: 0;">Predict future medicine demand based on historical data and trends.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr; gap: 32px;">
+
+    <!-- FILTER FORM -->
+    <div class="card-premium">
+        <h3 style="margin-bottom: 24px; color: var(--primary);">Configure Prediction</h3>
+        
+        <form method="POST" class="premium-form">
+            {% csrf_token %}
+
+            <div class="signup-grid" style="gap: 24px; margin-bottom: 32px;">
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label">Pharmacy Store</label>
+                    <select name="store" class="form-input" style="appearance: auto; cursor: pointer;">
+                        <option disabled selected>Select Pharmacy</option>
+                        {% for s in store %}
+                        <option value="{{s}}">{{s}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label">Procured Medicine</label>
+                    <select name="product" class="form-input" style="appearance: auto; cursor: pointer;">
+                        <option disabled selected>Select Medicine</option>
+                        {% for p in product %}
+                        <option value="{{p}}">{{p}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label">Target Year</label>
+                    <select name="year" class="form-input" style="appearance: auto; cursor: pointer;">
+                        <option disabled selected>Select Year</option>
+                        <option value="2023">2023</option>
+                        <option value="2024">2024</option>
+                        <option value="2025">2025</option>
+                        <option value="2026">2026</option>
+                        <option value="2027">2027</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="text-align: right;">
+                <button type="submit" class="btn-premium btn-premium-primary" style="padding: 12px 48px; border: none;">
+                    <i class="bx bx-analyse mr-2"></i> Generate Forecast
+                </button>
+            </div>
+        </form>
+    </div>
+
+    {% if no_data %}
+        <div class="alert alert-danger" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid #fecaca; padding: 16px; border-radius: 12px;">
+            <i class="fas fa-triangle-exclamation mr-2"></i> No sufficient sales data available for this combination.
+        </div>
+    {% endif %}
+
+    {% if data %}
+    <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 32px; align-items: start;">
+        
+        <!-- DATA TABLE -->
+        <div class="card-premium" style="padding: 0; overflow: hidden; border: none;">
+            <div style="padding: 24px 32px; border-bottom: 1px solid var(--border);">
+                <h3 style="margin: 0;">Raw Prediction Data</h3>
+            </div>
+            <table class="table-premium" style="margin: 0;">
+                <thead>
+                    <tr>
+                        <th style="padding-left: 32px;">Year</th>
+                        <th style="text-align: right; padding-right: 32px;">Forecasted Qty</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for d in data %}
+                    <tr>
+                        <td style="padding-left: 32px; font-weight: 600; color: var(--text-main);">{{ d.0 }}</td>
+                        <td style="text-align: right; padding-right: 32px;">
+                            <span style="background: rgba(16, 185, 129, 0.1); color: var(--success); padding: 4px 12px; border-radius: 20px; font-weight: 700;">
+                                {{ d.1 }} Units
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- GRAPH -->
+        <div class="card-premium">
+            <h3 style="margin-bottom: 24px;">Visual Analysis</h3>
+            <div style="background: white; border-radius: 16px; padding: 16px; border: 1px solid var(--border);">
+                {% autoescape off %}
+                {{ plot_div }}
+                {% endautoescape %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if no_graph %}
+        <div class="alert alert-warning" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b; border: 1px solid #fef3c7; padding: 16px; border-radius: 12px;">
+            <i class="fas fa-circle-exclamation mr-2"></i> {{ no_graph }}
+        </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

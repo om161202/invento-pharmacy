@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forgot Password | Invento</title>
+    <link rel="stylesheet" href="{% static 'css/auth_premium.css' %}">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>Reset Password</h1>
+                <p>Enter your email and we'll send you an OTP.</p>
+            </div>
+
+            {% if error %}
+                <div class="alert alert-danger">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" name="email" class="form-input" value="{{ email }}" placeholder="your@email.com" required>
+                </div>
+
+                <button type="submit" class="btn-primary">Send OTP</button>
+            </form>
+
+            <div class="auth-footer">
+                Remember your password? <a href="{% url 'chemist:ch_signin' %}">Sign In</a>
+                <div style="margin-top: 15px; border-top: 1px solid var(--border-color); padding-top: 15px;">
+                    <a href="{% url 'user:index' %}" style="color: var(--text-secondary); font-weight: 400;">← Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

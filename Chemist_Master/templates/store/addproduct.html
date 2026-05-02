@@ -1,0 +1,266 @@
+{% extends "base.html" %}
+
+{% block title %}Order Medicine | Invento{% endblock %}
+
+{% block content %}
+
+<!-- HEADER -->
+<div class="card-premium" style="background: var(--grad-dark); color: white; padding: 60px; border: none; margin-bottom: 40px;">
+    <span class="hero-tag" style="background: rgba(79, 70, 229, 0.2); color: #818cf8;">Stock Procurement</span>
+    <h1 style="color: white; margin-bottom: 12px; font-size: 2.5rem;">Bulk <span style="color: var(--success);">Procurement</span></h1>
+    <p style="color: #94a3b8; font-size: 1.1rem; margin: 0;">Add multiple medicines to your list and monitor your budget in real-time.</p>
+</div>
+
+
+<div style="display: grid; grid-template-columns: 1fr 380px; gap: 30px; align-items: start;">
+    
+    <!-- LEFT: SELECTION FORM -->
+    <div class="card-premium">
+        <h3 style="margin-bottom: 24px; color: var(--text-main); font-size: 1.25rem;">Select Medicine</h3>
+        
+        <div class="premium-form">
+            <!-- PRODUCT SEARCH -->
+            <div class="form-group" style="position: relative;">
+                <label class="form-label">Search Medicine</label>
+                <input type="text" id="medicine-search" class="form-input" placeholder="Type to search medicines..." autocomplete="off">
+                <input type="hidden" id="selected-id">
+                <input type="hidden" id="selected-price">
+                <input type="hidden" id="selected-name">
+                <input type="hidden" id="selected-mfg">
+                <input type="hidden" id="selected-exp">
+                
+                <div id="medicine-dropdown" class="premium-dropdown shadow-premium" style="display: none; position: absolute; top: 100%; left: 0; right: 0; background: white; z-index: 1000; max-height: 350px; overflow-y: auto; border: 1px solid var(--border); border-radius: 12px; margin-top: 8px;">
+                    {% for i in prods %}
+                    <div class="dropdown-item" 
+                         data-id="{{ i.id }}" 
+                         data-name="{{ i.productName }}" 
+                         data-stock="{{ i.quantity }}"
+                         data-price="{{ i.price }}"
+                         data-mfg="{{ i.manufactured_date|date:'Y-m-d' }}"
+                         data-exp="{{ i.expiry_date|date:'Y-m-d' }}"
+                         style="padding: 16px; cursor: pointer; border-bottom: 1px solid var(--border); transition: background 0.2s;">
+                        
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px;">
+                            <div style="font-weight: 700; color: var(--text-main);">{{ i.productName }}</div>
+                            <div style="font-weight: 700; color: var(--primary);">₹{{ i.price }}</div>
+                        </div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary);">
+                            Available Stock: <span style="font-weight: 600;">{{ i.quantity }} Units</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    <div id="no-results" style="padding: 20px; text-align: center; color: #94a3b8;">No medicines found.</div>
+                </div>
+            </div>
+
+            <div class="signup-grid" style="gap: 20px;">
+                <div class="form-group">
+                    <label class="form-label">Order Quantity</label>
+                    <input type="number" id="order-qty" class="form-input" min="1" placeholder="0">
+                    <div id="stock-hint" style="font-size: 0.8rem; margin-top: 5px;"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Delivery Date</label>
+                    <input type="date" id="order-date" class="form-input">
+                </div>
+            </div>
+
+            <button type="button" id="add-to-list" class="btn-premium btn-premium-secondary" style="width: 100%; margin-top: 20px; border: 2px dashed var(--primary); color: var(--primary);">
+                <i class="fas fa-plus-circle mr-2"></i> Add to Order List
+            </button>
+        </div>
+    </div>
+
+    <!-- RIGHT: ORDER SUMMARY (CART) -->
+    <div class="card-premium shadow-premium" style="position: sticky; top: 100px; border: 2px solid var(--primary-light);">
+        <h3 style="margin-bottom: 20px; color: var(--text-main); display: flex; justify-content: space-between; align-items: center;">
+            Order Summary
+            <span id="item-count" class="badge" style="background: var(--primary); color: white; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem;">0 Items</span>
+        </h3>
+
+        <div id="cart-items" style="max-height: 400px; overflow-y: auto; margin-bottom: 20px;">
+            <div style="text-align: center; padding: 40px 20px; color: #94a3b8;" id="empty-cart-msg">
+                <i class="fas fa-shopping-basket" style="font-size: 2rem; display: block; margin-bottom: 10px; opacity: 0.5;"></i>
+                Your order list is empty.
+            </div>
+            <!-- Items will be injected here -->
+        </div>
+
+        <div style="border-top: 2px solid var(--border); padding-top: 20px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 10px; color: var(--text-secondary);">
+                <span>Estimated Subtotal</span>
+                <span id="subtotal-val">₹0.00</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 1.25rem; color: var(--text-main); margin-bottom: 24px;">
+                <span>GRAND TOTAL</span>
+                <span id="total-val" style="color: var(--primary);">₹0.00</span>
+            </div>
+
+            <form method="POST" id="final-order-form">
+                {% csrf_token %}
+                <input type="hidden" name="order_json" id="order-json-input">
+                <input type="hidden" name="data" id="final-date-input"> <!-- Main date for the batch -->
+                <button type="submit" class="btn-premium btn-premium-primary" style="width: 100%; padding: 16px; border: none;" id="submit-btn" disabled>
+                    <i class="fas fa-check-double mr-2"></i> Place Batch Order
+                </button>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        let orderItems = [];
+        
+        // Element references
+        const searchInput = document.getElementById('medicine-search');
+        const dropdown = document.getElementById('medicine-dropdown');
+        const qtyInput = document.getElementById('order-qty');
+        const dateInput = document.getElementById('order-date');
+        const addBtn = document.getElementById('add-to-list');
+        const cartContainer = document.getElementById('cart-items');
+        const totalDisplay = document.getElementById('total-val');
+        const subtotalDisplay = document.getElementById('subtotal-val');
+        const itemCountBadge = document.getElementById('item-count');
+        const emptyMsg = document.getElementById('empty-cart-msg');
+        const submitBtn = document.getElementById('submit-btn');
+        const jsonInput = document.getElementById('order-json-input');
+        const finalDateInput = document.getElementById('final-date-input');
+
+        // Initial Date Setup
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.value = today;
+        dateInput.min = today;
+        finalDateInput.value = today;
+
+        // Search logic
+        searchInput.addEventListener('input', function() {
+            const filter = this.value.toLowerCase();
+            let found = false;
+            dropdown.querySelectorAll('.dropdown-item').forEach(item => {
+                if (item.dataset.name.toLowerCase().includes(filter)) {
+                    item.style.display = 'block';
+                    found = true;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            dropdown.style.display = 'block';
+            document.getElementById('no-results').style.display = found ? 'none' : 'block';
+        });
+
+        searchInput.addEventListener('focus', () => dropdown.style.display = 'block');
+
+        // Selection logic
+        dropdown.querySelectorAll('.dropdown-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.getElementById('selected-id').value = this.dataset.id;
+                document.getElementById('selected-name').value = this.dataset.name;
+                document.getElementById('selected-price').value = this.dataset.price;
+                document.getElementById('selected-mfg').value = this.dataset.mfg;
+                document.getElementById('selected-exp').value = this.dataset.exp;
+                searchInput.value = this.dataset.name;
+                dropdown.style.display = 'none';
+                
+                qtyInput.max = this.dataset.stock;
+                document.getElementById('stock-hint').innerHTML = `Max Available: <b style="color:var(--primary)">${this.dataset.stock} Units</b>`;
+                qtyInput.focus();
+            });
+        });
+
+        // Add to list logic
+        addBtn.addEventListener('click', function() {
+            const id = document.getElementById('selected-id').value;
+            const name = document.getElementById('selected-name').value;
+            const price = parseFloat(document.getElementById('selected-price').value);
+            const mfg = document.getElementById('selected-mfg').value;
+            const exp = document.getElementById('selected-exp').value;
+            const qty = parseInt(qtyInput.value);
+            const date = dateInput.value;
+
+            if (!id || !qty || qty <= 0) {
+                alert('Please select a medicine and enter a valid quantity.');
+                return;
+            }
+
+            if (qty > parseInt(qtyInput.max)) {
+                alert(`Cannot exceed available stock (${qtyInput.max}).`);
+                return;
+            }
+
+            // Check if already in list
+            const existing = orderItems.find(item => item.id === id);
+            if (existing) {
+                existing.qty += qty;
+                if (existing.qty > parseInt(qtyInput.max)) existing.qty = parseInt(qtyInput.max);
+            } else {
+                orderItems.push({ id, name, price, qty, date, mfg, exp });
+            }
+
+            updateCartUI();
+            resetSelection();
+        });
+
+        function resetSelection() {
+            searchInput.value = '';
+            document.getElementById('selected-id').value = '';
+            document.getElementById('selected-name').value = '';
+            document.getElementById('selected-price').value = '';
+            document.getElementById('selected-mfg').value = '';
+            document.getElementById('selected-exp').value = '';
+            qtyInput.value = '';
+            document.getElementById('stock-hint').innerHTML = '';
+        }
+
+        function updateCartUI() {
+            cartContainer.innerHTML = '';
+            let totalBudget = 0;
+
+            if (orderItems.length === 0) {
+                cartContainer.appendChild(emptyMsg);
+                submitBtn.disabled = true;
+            } else {
+                submitBtn.disabled = false;
+                orderItems.forEach((item, index) => {
+                    const subtotal = item.price * item.qty;
+                    totalBudget += subtotal;
+
+                    const itemEl = document.createElement('div');
+                    itemEl.style.cssText = "padding: 12px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border-radius: 8px; margin-bottom: 10px;";
+                    itemEl.innerHTML = `
+                        <div>
+                            <div style="font-weight: 700; color: var(--text-main); font-size: 0.9rem;">${item.name}</div>
+                            <div style="font-size: 0.75rem; color: var(--text-secondary);">${item.qty} x ₹${item.price.toFixed(2)}</div>
+                        </div>
+                        <div style="text-align: right; display: flex; align-items: center; gap: 15px;">
+                            <div style="font-weight: 700; color: var(--text-main);">₹${subtotal.toFixed(2)}</div>
+                            <button onclick="window.removeItem(${index})" style="background: none; border: none; color: #ef4444; cursor: pointer; padding: 5px;"><i class="fas fa-trash-alt"></i></button>
+                        </div>
+                    `;
+                    cartContainer.appendChild(itemEl);
+                });
+            }
+
+            totalDisplay.innerText = `₹${totalBudget.toFixed(2)}`;
+            subtotalDisplay.innerText = `₹${totalBudget.toFixed(2)}`;
+            itemCountBadge.innerText = `${orderItems.length} Items`;
+            jsonInput.value = JSON.stringify(orderItems);
+            
+            // Use the date of the first item for the batch date defaults
+            if (orderItems.length > 0) finalDateInput.value = orderItems[0].date;
+        }
+
+        window.removeItem = (index) => {
+            orderItems.splice(index, 1);
+            updateCartUI();
+        };
+
+        // Close dropdown on click outside
+        document.addEventListener('click', (e) => {
+            if (!searchInput.contains(e.target) && !dropdown.contains(e.target)) dropdown.style.display = 'none';
+        });
+    });
+</script>
+
+{% endblock %}

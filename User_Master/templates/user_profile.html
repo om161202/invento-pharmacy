@@ -1,0 +1,81 @@
+{% extends "admin/admin_base.html" %}
+{% block title %}User Profile | Invento{% endblock %}
+
+{% block content %}
+
+<div class="profile-container" style="max-width: 900px; margin: 0 auto;">
+
+    <!-- HEADER CARD -->
+    <div class="card-premium mb-5" style="background: var(--grad-primary); color: white; padding: 48px; border: none; display: flex; align-items: center; gap: 32px;">
+        <div class="profile-avatar" style="width: 100px; height: 100px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 3rem; border: 4px solid rgba(255,255,255,0.3);">
+            <i class='bx bx-user'></i>
+        </div>
+
+        <div class="profile-info">
+            <h1 style="font-size: 2.5rem; margin-bottom: 8px; color: white;">{{ user.userfname }} {{ user.userlname }}</h1>
+            <p style="opacity: 0.8; font-size: 1.1rem; letter-spacing: 0.05em;">{{ user.uid }}</p>
+        </div>
+    </div>
+
+    <!-- DETAILS GRID -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+
+        <div class="card-premium">
+            <h3 style="margin-bottom: 24px; border-bottom: 2px solid var(--primary-light); padding-bottom: 12px; color: var(--primary);">Personal Information</h3>
+
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+                <div style="display: flex; justify-content: space-between;">
+                    <span style="color: var(--text-secondary); font-weight: 500;">First Name</span>
+                    <strong style="color: var(--text-main);">{{ user.userfname }}</strong>
+                </div>
+
+                <div style="display: flex; justify-content: space-between;">
+                    <span style="color: var(--text-secondary); font-weight: 500;">Middle Name</span>
+                    <strong style="color: var(--text-main);">{{ user.usermname|default:"-" }}</strong>
+                </div>
+
+                <div style="display: flex; justify-content: space-between;">
+                    <span style="color: var(--text-secondary); font-weight: 500;">Last Name</span>
+                    <strong style="color: var(--text-main);">{{ user.userlname }}</strong>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 16px; margin-top: 8px;">
+                    <span style="color: var(--text-secondary); font-weight: 500;">Contact No</span>
+                    <strong style="color: var(--primary);">{{ user.usercontactno }}</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-premium">
+            <h3 style="margin-bottom: 24px; border-bottom: 2px solid var(--primary-light); padding-bottom: 12px; color: var(--primary);">Location Details</h3>
+
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+                <div style="display: flex; justify-content: space-between;">
+                    <span style="color: var(--text-secondary); font-weight: 500;">Address</span>
+                    <strong style="color: var(--text-main); text-align: right; max-width: 200px;">{{ user.useraddress }}</strong>
+                </div>
+
+                <div style="display: flex; justify-content: space-between;">
+                    <span style="color: var(--text-secondary); font-weight: 500;">City / Area</span>
+                    <strong style="color: var(--text-main);">{{ user.usercity }} / {{ user.userarea }}</strong>
+                </div>
+
+                <div style="display: flex; justify-content: space-between;">
+                    <span style="color: var(--text-secondary); font-weight: 500;">Pincode</span>
+                    <strong style="color: var(--text-main);">{{ user.userpincode }}</strong>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="mt-5" style="text-align: right;">
+        <a href="{% url 'user:index' %}" class="btn-premium btn-premium-secondary">
+            <i class="bx bx-arrow-back"></i> Back to Home
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

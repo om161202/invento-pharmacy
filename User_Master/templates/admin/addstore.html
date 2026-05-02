@@ -1,0 +1,62 @@
+{% extends 'admin/admin_base.html' %}
+
+{% block title %}Add Pharmacist | Invento{% endblock %}
+
+{% block content %}
+
+<div class="card-premium mb-5" style="background: var(--grad-dark); color: white; padding: 40px; border: none;">
+    <span class="hero-tag" style="background: rgba(79, 70, 229, 0.2); color: #818cf8;">Pharmacy Onboarding</span>
+    <h1 style="color: white; margin-bottom: 8px;">Add New <span style="color: var(--primary);">Pharmacist</span></h1>
+    <p style="color: #94a3b8; margin: 0;">Register a new pharmacy store into the Invento ecosystem.</p>
+</div>
+
+<div class="card-premium" style="max-width: 850px; margin: 0 auto;">
+    <form class="premium-form" method="POST">
+        {% csrf_token %}
+        
+        <div class="signup-grid" style="gap: 24px; margin-bottom: 24px;">
+            <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">Pharmacist/Store Name</label>
+                <input type="text" class="form-input" id="id_StoreName" name="StoreName" placeholder="e.g. LifeCare Pharmacy" required>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">Contact Person Name</label>
+                <input type="text" class="form-input" name="PersonName" id="id_PersonName" placeholder="e.g. Dr. John Doe" required>
+            </div>
+        </div>
+       
+        <div class="signup-grid" style="gap: 24px; margin-bottom: 24px;">
+            <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">Phone Number</label>
+                <input type="tel" pattern="[6789][0-9]{9}" class="form-input" id="id_Contact" name="Contact" placeholder="10-digit mobile" required>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">Login Email</label>
+                <input type="email" class="form-input" name="email" pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$" id="id_email" placeholder="email@example.com" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Secure Password</label>
+            <input type="password" class="form-input" name="password" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters" id="id_password" placeholder="••••••••" required>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Full Store Address</label>
+            <textarea class="form-input" name="add1" id="id_add1" rows="3" placeholder="Enter full street address, city, and zip..." required style="resize: vertical; min-height: 100px;"></textarea>
+        </div>
+        
+        <div style="display: flex; gap: 16px; justify-content: flex-end; border-top: 1px solid var(--border); padding-top: 32px; margin-top: 8px;">
+            <a href="{% url 'user:adminDashboard' %}" class="btn-premium btn-premium-secondary" style="padding: 12px 32px;">
+                Cancel
+            </a>
+            <button type="submit" class="btn-premium btn-premium-primary" style="padding: 12px 40px; border: none;">
+                <i class="fa fa-plus mr-2"></i> Register Pharmacist
+            </button>
+        </div>
+    </form>
+</div>
+
+{% endblock %}
+
+{% endblock %}

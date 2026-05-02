@@ -1,0 +1,139 @@
+{% extends "admin/admin_base.html" %}
+{% block title %}Pharmacist Details | Invento{% endblock %}
+
+{% block content %}
+
+<!-- HEADER SECTION -->
+<div class="card-premium mb-5" style="background: var(--grad-dark); color: white; padding: 40px; border: none; display: flex; justify-content: space-between; align-items: center;">
+    <div style="display: flex; align-items: center; gap: 24px;">
+        <div style="width: 80px; height: 80px; background: rgba(255,255,255,0.1); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; color: #818cf8; border: 1px solid rgba(255,255,255,0.1);">
+            <i class='bx bx-store'></i>
+        </div>
+        <div>
+            <h1 style="color: white; margin-bottom: 8px;">{{ data.chemistfname }}</h1>
+            <p style="color: #94a3b8; margin: 0;">Pharmacy ID: {{ data.cid }}</p>
+        </div>
+    </div>
+    <div style="display: flex; gap: 12px;">
+        <a href="mailto:{{ data.cid }}" class="btn-premium btn-premium-secondary" style="padding: 10px 20px;">
+            <i class="fas fa-envelope mr-1"></i> Contact
+        </a>
+        <a href="{% url 'user:admin_dashboard' %}" class="btn-premium btn-premium-primary" style="padding: 10px 20px;">
+            <i class="fas fa-arrow-left mr-1"></i> Back to Fleet
+        </a>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 32px;">
+    <!-- BASIC INFO -->
+    <div class="card-premium shadow-premium">
+        <h3 style="margin-bottom: 24px; color: var(--primary); display: flex; align-items: center; gap: 10px;">
+            <i class="fas fa-info-circle"></i> Basic Information
+        </h3>
+        
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px;">
+                <span style="color: var(--text-secondary); font-weight: 500;">Operating Area</span>
+                <strong style="color: var(--text-main);">{{ data.chemistarea }}</strong>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px;">
+                <span style="color: var(--text-secondary); font-weight: 500;">Phone Number</span>
+                <strong style="color: var(--primary);">{{ data.chemistcontactno }}</strong>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="color: var(--text-secondary); font-weight: 500;">Account Email</span>
+                <strong style="color: var(--text-main);">{{ data.cid }}</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADDRESS -->
+    <div class="card-premium shadow-premium">
+        <h3 style="margin-bottom: 24px; color: var(--primary); display: flex; align-items: center; gap: 10px;">
+            <i class="fas fa-location-dot"></i> Store Address
+        </h3>
+        
+        <div style="background: var(--bg-main); padding: 20px; border-radius: 12px; border: 1px solid var(--border); height: calc(100% - 48px); display: flex; align-items: center;">
+            <p style="color: var(--text-main); line-height: 1.8; margin: 0; font-size: 1.1rem; font-weight: 500;">
+                {{ data.chemistaddress }}
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- MEDICINE REQUESTS -->
+<div class="card-premium" style="padding: 0; overflow: hidden; border: none;">
+    <div style="padding: 24px 32px; border-bottom: 1px solid var(--border);">
+        <h3 style="margin: 0;">Pending Medicine Requisitions</h3>
+    </div>
+
+    <table class="table-premium" style="margin: 0;">
+        <thead>
+            <tr>
+                <th style="padding-left: 32px;">No</th>
+                <th>Medicine Detail</th>
+                <th>Batch Info (Mfg/Exp)</th>
+                <th>Request Quantity</th>
+                <th>Bill Reference</th>
+                <th>Inventory Status</th>
+                <th style="text-align: right; padding-right: 32px;">Management Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in prod %}
+            <tr>
+                <td style="padding-left: 32px; color: var(--text-secondary);">{{ forloop.counter }}</td>
+                <td>
+                    <div style="font-weight: 700; color: var(--text-main);">{{ i.productname }}</div>
+                </td>
+                <td>
+                    <div style="font-size: 0.85rem; color: var(--text-secondary);">
+                        <i class="fas fa-calendar-alt mr-1"></i> M: {{ i.mfg|date:"M d, Y"|default:"--" }}<br>
+                        <i class="fas fa-hourglass-end mr-1"></i> E: <span style="color: #ef4444;">{{ i.exp|date:"M d, Y"|default:"Not Set" }}</span>
+                    </div>
+                </td>
+                <td>
+                    <div style="font-weight: 600; color: var(--text-main);">{{ i.productquantity }} Units</div>
+                    <div style="font-size: 0.85rem; color: #64748b;">Supply Stock: {{ i.stockqty }}</div>
+                </td>
+                <td>
+                    <span style="font-family: monospace; font-size: 0.8rem; background: #f1f5f9; padding: 2px 6px; border-radius: 4px;">{{ i.bill_id|default:"---" }}</span>
+                </td>
+                <td>
+                    {% if i.stockqty >= i.productquantity %}
+                        <span style="background: rgba(16, 185, 129, 0.1); color: var(--success); padding: 4px 12px; border-radius: 20px; font-weight: 600; font-size: 0.85rem;">
+                            <i class="fa-solid fa-check-circle mr-1"></i> Stock Ready
+                        </span>
+                    {% else %}
+                        <span style="background: rgba(239, 68, 68, 0.1); color: #ef4444; padding: 4px 12px; border-radius: 20px; font-weight: 600; font-size: 0.85rem;">
+                            <i class="fa-solid fa-circle-xmark mr-1"></i> Insufficient
+                        </span>
+                    {% endif %}
+                </td>
+                <td style="text-align: right; padding-right: 32px;">
+                    <div style="display: flex; gap: 8px; justify-content: flex-end;">
+                        {% if i.stockqty >= i.productquantity %}
+                            <a href="{% url 'user:accept_data' data.id i.id %}" class="btn-premium btn-premium-success" style="padding: 8px 20px; font-size: 0.85rem;">
+                                <i class="fas fa-check mr-1"></i> Accept Request
+                            </a>
+                        {% endif %}
+                        <a href="{% url 'user:denied_data' data.id i.id %}" class="btn-premium btn-premium-danger" style="padding: 8px 20px; font-size: 0.85rem;">
+                            <i class="fas fa-times mr-1"></i> Deny Request
+                        </a>
+                    </div>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" style="text-align: center; padding: 60px; color: var(--text-secondary);">
+                    No requisition requests found for this store.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

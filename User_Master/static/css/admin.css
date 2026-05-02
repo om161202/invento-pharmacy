@@ -1,0 +1,391 @@
+/* ===== GLOBAL ===== */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+/* ===== LAYOUT ===== */
+.admin-layout {
+    display: flex;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: #0f172a;
+    color: white;
+    position: fixed;
+    transition: 0.3s;
+}
+
+.sidebar.active {
+    width: 80px;
+}
+
+/* LOGO */
+.logo-details {
+    padding: 20px;
+    font-size: 30px;
+    font-weight: bold;
+    margin-left: 30px;
+    color: #22c55e;
+    letter-spacing: 1px;
+}
+
+/* MENU */
+.nav-links {
+    list-style: none;
+    padding: 0;
+}
+
+.nav-links li {
+    margin: 10px 0;
+}
+
+.nav-links a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    margin: 0 10px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #cbd5e1;
+    transition: all 0.25s ease;
+}
+
+/* HOVER */
+.nav-links a:hover {
+    background: rgba(34,197,94,0.12);
+    color: #22c55e;
+    transform: translateX(4px);
+}
+
+/* ACTIVE */
+.nav-links a.active {
+    background: #22c55e;
+    color: white;
+    font-weight: 500;
+}
+
+/* REMOVE FOCUS STICK */
+.nav-links a:focus {
+    outline: none;
+    background: transparent;
+}
+
+/* LOGOUT */
+.log_out a {
+    color: #f87171;
+}
+
+/* ===== MAIN ===== */
+.main-content {
+    margin-left: 250px;
+    width: 100%;
+    transition: 0.3s;
+}
+
+/* CONTENT */
+.content-area {
+    padding: 40px 50px;
+}
+
+/* ===== CARD ===== */
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+/* CARD TITLE */
+.card h2 {
+    margin-bottom: 20px;
+}
+
+/* ===== TABLE ===== */
+.table-wrapper {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* HEADER */
+.admin-table th {
+    text-align: left;
+    padding: 12px;
+    background: #f1f5f9;
+    font-weight: 600;
+}
+
+/* BODY */
+.admin-table td {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* HOVER */
+.admin-table tr:hover {
+    background: #f8fafc;
+}
+
+/* ===== ACTION BUTTONS ===== */
+.actions a {
+    margin-right: 8px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    color: white;
+    transition: 0.2s;
+}
+
+/* VIEW */
+.actions .view {
+    background: #22c55e;
+}
+
+.actions .view:hover {
+    background: #16a34a;
+}
+
+/* DELETE */
+.actions .delete {
+    background: #ef4444;
+}
+
+.actions .delete:hover {
+    background: #dc2626;
+}
+
+/* ===== STATS ===== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+/* STAT CARD */
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+/* ICON */
+.stat-card i {
+    font-size: 28px;
+    color: #22c55e;
+}
+
+/* TEXT */
+.stat-card h3 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.stat-card p {
+    margin: 0;
+    color: #64748b;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 80px;
+    }
+
+    .main-content {
+        margin-left: 80px;
+    }
+
+    .content-area {
+        padding: 20px;
+    }
+}
+
+/* ===== PROFILE ===== */
+
+.profile-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* HEADER */
+.profile-header {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+/* AVATAR */
+.profile-avatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: #22c55e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 30px;
+}
+
+/* INFO */
+.profile-info h2 {
+    margin: 0;
+}
+
+.profile-info p {
+    margin: 0;
+    color: #64748b;
+}
+
+/* EDIT BUTTON */
+.edit-btn {
+    margin-left: auto;
+    background: #22c55e;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.edit-btn:hover {
+    background: #16a34a;
+}
+
+/* GRID */
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+/* CARD */
+.profile-card {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+/* TITLE */
+.profile-card h3 {
+    margin-bottom: 15px;
+}
+
+/* ROW */
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.info-row span {
+    color: #64748b;
+}
+
+/* ===== PILL ACTION BUTTONS ===== */
+.action-btns-pill {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-pill {
+    padding: 8px 20px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    color: white !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: none;
+    text-align: center;
+}
+
+.btn-pill.green {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.2);
+}
+
+.btn-pill.red {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+}
+
+.btn-pill:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.btn-pill:active {
+    transform: translateY(0);
+}
+
+.btn-pill i {
+    font-size: 14px;
+}
+
+/* ===== ICON-ONLY ACTION BUTTONS ===== */
+.btn-icon {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-size: 14px;
+    color: white !important;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-icon.green {
+    background-color: #22c55e;
+}
+
+.btn-icon.red {
+    background-color: #ef4444;
+}
+
+.btn-icon:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}

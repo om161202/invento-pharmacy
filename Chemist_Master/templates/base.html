@@ -1,0 +1,233 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Invento | Pharmacy Management{% endblock %}</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Premium Core CSS -->
+    <link rel="stylesheet" href="{% static 'css/premium_core.css' %}">
+    
+    <style>
+        :root {
+            --sidebar-width: 280px;
+        }
+
+        body {
+            background-color: #f1f5f9;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Modern Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--grad-dark);
+            color: white;
+            padding: 30px 20px;
+            position: fixed;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 4px 0 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .sidebar .logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--grad-success);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 40px;
+            padding-left: 10px;
+        }
+
+        .menu {
+            list-style: none;
+            flex-grow: 1;
+        }
+
+        .menu li {
+            margin-bottom: 8px;
+        }
+
+        .menu a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 16px;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .menu a i {
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .menu a:hover, .menu li.active a {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .menu li.logout {
+            margin-top: auto;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+        }
+
+        .menu li.logout a {
+            color: #fca5a5;
+        }
+
+        .menu li.logout a:hover {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+        }
+
+        .main {
+            margin-left: var(--sidebar-width);
+            flex-grow: 1;
+            padding: 40px 60px;
+            width: calc(100% - var(--sidebar-width));
+        }
+
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 80px;
+                padding: 30px 10px;
+            }
+            .sidebar .logo span, .menu a span {
+                display: none;
+            }
+            .main {
+                margin-left: 80px;
+                max-width: calc(100vw - 80px);
+            }
+        }
+        @keyframes slideInDown {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Alerts */
+        .alert-premium {
+            margin-bottom: 24px; 
+            padding: 1.1rem 1.5rem; 
+            border-radius: 12px; 
+            border: none; 
+            font-weight: 500; 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between;
+            animation: slideInDown 0.4s ease-out;
+        }
+        .alert-error { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
+        .alert-success { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+        .alert-info { background: rgba(79, 70, 229, 0.1); color: #4f46e5; }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span>INVENTO</span>
+        </div>
+
+        <ul class="menu">
+
+            <li class="{% if request.resolver_match.url_name == 'ch_index' %}active{% endif %}">
+                <a href="{% url 'chemist:ch_index' %}"><i class="fa-solid fa-gauge-high"></i> <span>Dashboard</span></a>
+            </li>
+
+            <li class="{% if request.resolver_match.url_name == 'order_medicine' %}active{% endif %}">
+                <a href="{% url 'chemist:order_medicine' %}">
+                <i class="fa-solid fa-plus-circle"></i> <span>Order Medicine</span></a>
+            </li>
+
+            <li class="{% if request.resolver_match.url_name == 'ProductListView' or request.resolver_match.url_name == 'productlist' %}active{% endif %}">
+                <a href="{% url 'chemist:ProductListView' %}">
+                <i class="fa-solid fa-clipboard-list"></i> <span>My Orders</span></a>
+            </li>
+
+            <li class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                <a href="{% url 'chemist:dashboard' %}">
+                <i class="fa-solid fa-file-invoice-dollar"></i> <span>Bill Records</span></a>
+            </li>
+
+            <li><a href="/guide/csv/">
+                <i class="fa-solid fa-book-medical"></i> <span>Medicine Guide</span></a>
+            </li>
+
+
+            {% if user.is_authenticated %}
+            <li class="{% if request.resolver_match.url_name == 'chemist-profile' %}active{% endif %}">
+                <a href="{% url 'chemist:chemist-profile' %}">
+                <i class="fa-solid fa-user-gear"></i> <span>Profile</span></a>
+            </li>
+            {% endif %}
+
+            <li class="logout">
+                <a href="{% url 'chemist:logout' %}">
+                <i class="fa-solid fa-right-from-bracket"></i> <span>Logout</span></a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+        <div class="content-wrapper">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert-premium alert-{{ message.tags|default:'info' }} shadow-sm" role="alert">
+                        <div>
+                            {% if message.tags == 'error' %}
+                                <i class="fa-solid fa-triangle-exclamation mr-2"></i>
+                            {% elif message.tags == 'success' %}
+                                <i class="fa-solid fa-circle-check mr-2"></i>
+                            {% else %}
+                                <i class="fa-solid fa-circle-info mr-2"></i>
+                            {% endif %}
+                            {{ message }}
+                        </div>
+                        <button type="button" class="btn-close" onclick="this.parentElement.style.display='none'" aria-label="Close" style="background: none; border: none; color: inherit; cursor: pointer; font-size: 1.25rem; opacity: 0.5;">&times;</button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+            
+            {% block content %}
+            {% endblock %}
+        </div>
+    </main>
+
+</div>
+
+</body>
+</html>
